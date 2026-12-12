@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: budgie-screenshot-applet-wl\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 00:52+0100\n"
+"POT-Creation-Date: 2026-12-12 18:41+0100\n"
 "PO-Revision-Date: 2026-11-07 23:59+0100\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -14,10 +14,250 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: data/ScreenshotWlApplet.desktop.in:4 src/Applet.vala:38 src/Capture.vala:353
-#: src/Capture.vala:405 src/Capture.vala:417
+#: src/core/Defs.vala:36
+msgid "Open"
+msgstr "Ouvrir"
+
+#: src/core/Defs.vala:37 src/ui/SettingsView.vala:23
+msgid "Copy to clipboard"
+msgstr "Copier dans le presse-papiers"
+
+#: src/core/Defs.vala:38
+msgid "Edit"
+msgstr "Modifier"
+
+#: src/core/Defs.vala:39
+msgid "Save"
+msgstr "Enregistrer"
+
+#: src/core/Defs.vala:40
+msgid "Show in folder"
+msgstr "Afficher dans le dossier"
+
+#: src/core/Defs.vala:41
+msgid "Delete"
+msgstr "Supprimer"
+
+#: src/core/Defs.vala:41
+msgid "Move to trash"
+msgstr "Mettre à la corbeille"
+
+#: src/core/Proc.vala:21 src/ui/Widgets.vala:112
+#, c-format
+msgid "%s not found"
+msgstr "%s introuvable"
+
+#: src/core/Proc.vala:57
+msgid "wl-copy not found (install wl-clipboard)"
+msgstr "wl-copy introuvable (installez wl-clipboard)"
+
+#: src/core/Files.vala:33
+#, c-format
+msgid "Cannot create %s"
+msgstr "Impossible de créer %s"
+
+#: src/core/Capture.vala:81
+#, c-format
+msgid "grim failed: %s"
+msgstr "Échec de grim : %s"
+
+#: src/core/Capture.vala:116 src/core/Notifier.vala:72 src/ui/Applet.vala:44
+#: data/ScreenshotWlApplet.desktop.in:4
 msgid "Screenshot"
 msgstr "Capture d’écran"
+
+#: src/core/Capture.vala:126
+msgid "Your grim is too old for window capture (needs 1.5+)"
+msgstr ""
+"Votre version de grim est trop ancienne pour capturer des fenêtres (1.5+ "
+"requis)"
+
+#: src/core/Capture.vala:131
+msgid "Your compositor doesn't support capturing single windows"
+msgstr "Votre compositeur ne permet pas de capturer une seule fenêtre"
+
+#: src/core/Notifier.vala:37
+msgid "Screenshot failed"
+msgstr "Échec de la capture"
+
+#: src/core/Notifier.vala:53
+msgid "Copied to clipboard (not saved)"
+msgstr "Copiée dans le presse-papiers (non enregistrée)"
+
+#: src/core/Notifier.vala:56
+msgid "Copied to clipboard"
+msgstr "Copiée dans le presse-papiers"
+
+#: src/core/Notifier.vala:59
+msgid "Screenshot taken"
+msgstr "Capture effectuée"
+
+#: src/core/WindowList.vala:21
+msgid "Untitled window"
+msgstr "Fenêtre sans titre"
+
+#: src/core/WindowList.vala:40
+msgid "Could not list windows"
+msgstr "Impossible d’obtenir la liste des fenêtres"
+
+#: src/ui/HistoryView.vala:28
+msgid "Your screenshots will show up here"
+msgstr "Vos captures apparaîtront ici"
+
+#: src/ui/HistoryView.vala:31
+msgid "Open folder"
+msgstr "Ouvrir le dossier"
+
+#: src/ui/HistoryView.vala:33
+msgid "Clear history"
+msgstr "Effacer l’historique"
+
+#: src/ui/HistoryView.vala:81
+msgid "Recent screenshots"
+msgstr "Captures récentes"
+
+#: src/ui/HistoryView.vala:133
+msgid "Clipboard only"
+msgstr "Presse-papiers seulement"
+
+#. TRANSLATORS: strftime format, keep the % codes
+#: src/ui/HistoryView.vala:189
+msgid "Today %H:%M:%S"
+msgstr "Aujourd’hui %H:%M:%S"
+
+#. TRANSLATORS: strftime format, keep the % codes
+#: src/ui/HistoryView.vala:192
+msgid "%Y-%m-%d %H:%M"
+msgstr "%d/%m/%Y %H:%M"
+
+#: src/ui/WindowPage.vala:22
+msgid "Back"
+msgstr "Retour"
+
+#: src/ui/WindowPage.vala:28
+msgid "Pick a window"
+msgstr "Choisissez une fenêtre"
+
+#: src/ui/WindowPage.vala:49
+msgid "No windows open"
+msgstr "Aucune fenêtre ouverte"
+
+#: src/ui/Popover.vala:59
+msgid "Delay in seconds"
+msgstr "Délai en secondes"
+
+#: src/ui/Popover.vala:60
+msgid "Show pointer"
+msgstr "Afficher le pointeur"
+
+#: src/ui/Popover.vala:61
+msgid "Save to disk"
+msgstr "Enregistrer sur le disque"
+
+#: src/ui/Popover.vala:63
+msgid "Screen"
+msgstr "Écran"
+
+#: src/ui/Popover.vala:65
+msgid "Window"
+msgstr "Fenêtre"
+
+#: src/ui/Popover.vala:74
+msgid "Selection"
+msgstr "Sélection"
+
+#: src/ui/SettingsView.vala:14
+msgid "Screenshot folder"
+msgstr "Dossier des captures"
+
+#: src/ui/SettingsView.vala:20
+msgid "Save to"
+msgstr "Enregistrer dans"
+
+#: src/ui/SettingsView.vala:22
+msgid "Save screenshots to disk"
+msgstr "Enregistrer les captures sur le disque"
+
+#: src/ui/SettingsView.vala:28
+msgid "Budgie Classic"
+msgstr "Budgie Classic"
+
+#: src/ui/SettingsView.vala:29
+msgid "Budgie Screenshot"
+msgstr "Budgie Screenshot"
+
+#: src/ui/SettingsView.vala:31
+msgid "Button icons"
+msgstr "Icônes des boutons"
+
+#: src/ui/SettingsView.vala:33
+msgid "Flash the screen on capture"
+msgstr "Clignotement de l’écran à la capture"
+
+#: src/ui/SettingsView.vala:34
+msgid "Show notification"
+msgstr "Afficher une notification"
+
+#: src/ui/SettingsView.vala:35
+msgid "Show a face in the panel after a capture"
+msgstr "Afficher un visage dans le tableau de bord après une capture"
+
+#: src/ui/SettingsView.vala:36
+msgid "Show recent screenshots in the popover"
+msgstr "Afficher les captures récentes dans l’applet"
+
+#: src/ui/SettingsView.vala:37
+msgid "Shutter sound"
+msgstr "Son de l’obturateur"
+
+#: src/ui/SettingsView.vala:38
+msgid "Re-open applet after capture"
+msgstr "Rouvrir l’applet après la capture"
+
+#: src/ui/SettingsView.vala:39
+msgid "Show thumbnails"
+msgstr "Afficher les vignettes"
+
+#: src/ui/SettingsView.vala:43
+msgid "History size"
+msgstr "Taille de l’historique"
+
+#: src/ui/SettingsView.vala:46
+msgid "strftime format, e.g. %Y-%m-%d_%H%M%S"
+msgstr "format strftime, par ex. %Y-%m-%d_%H%M%S"
+
+#: src/ui/SettingsView.vala:48
+msgid "File name"
+msgstr "Nom du fichier"
+
+#: src/ui/SettingsView.vala:58
+msgid "None"
+msgstr "Aucun"
+
+#: src/ui/SettingsView.vala:69
+#, c-format
+msgid "%s (not installed)"
+msgstr "%s (non installé)"
+
+#: src/ui/SettingsView.vala:73
+msgid "Custom command"
+msgstr "Commande personnalisée"
+
+#: src/ui/SettingsView.vala:75
+msgid "Editor"
+msgstr "Éditeur"
+
+#: src/ui/SettingsView.vala:80
+msgid ""
+"%f file path, %u file URI, %d folder, %n file name, %% a literal %. Without "
+"%f or %u the path goes at the end."
+msgstr ""
+"%f chemin du fichier, %u URI du fichier, %d dossier, %n nom du fichier, %% "
+"un % littéral. Sans %f ni %u, le chemin est ajouté à la fin."
+
+#: src/ui/SettingsView.vala:82
+msgid "Editor command"
+msgstr "Commande de l’éditeur"
 
 #: data/ScreenshotWlApplet.desktop.in:5
 msgid ""
@@ -52,7 +292,8 @@ msgstr "Indique si la section des captures récentes est dépliée"
 
 #: data/io.github.budgiescreenshotwl.gschema.xml:27
 msgid "Show a random face in the panel when a screenshot is taken"
-msgstr "Afficher un visage au hasard dans le tableau de bord après une capture"
+msgstr ""
+"Afficher un visage au hasard dans le tableau de bord après une capture"
 
 #: data/io.github.budgiescreenshotwl.gschema.xml:35
 msgid "Mode button icons: classic (old applet) or budgie (Budgie Screenshot)"
@@ -98,235 +339,27 @@ msgstr "Chemins des captures récentes (la plus récente en premier)"
 
 #: data/io.github.budgiescreenshotwl.gschema.xml:76
 msgid ""
-"Editor command for the Edit button, %f is the file (empty = no Edit button)"
+"Editor for the Edit button: \"none\", a preset (satty, swappy, gradia, "
+"ksnip, drawing, pinta, krita, gimp) or \"custom\" (empty = set up from "
+"editor-command on first run)"
 msgstr ""
-"Commande de l’éditeur pour le bouton Modifier, %f est le fichier (vide = pas "
-"de bouton Modifier)"
+"Éditeur du bouton Modifier : « none », un préréglage (satty, swappy, gradia,"
+" ksnip, drawing, pinta, krita, gimp) ou « custom » (vide = repris de editor-"
+"command au premier lancement)"
 
-#: data/io.github.budgiescreenshotwl.gschema.xml:79
+#: data/io.github.budgiescreenshotwl.gschema.xml:80
+msgid ""
+"Command used when editor is \"custom\": %f file path, %u file URI, %d "
+"folder, %n file name, %% literal % (no %f/%u = path appended)"
+msgstr ""
+"Commande utilisée quand editor vaut « custom » : %f chemin du fichier, %u "
+"URI du fichier, %d dossier, %n nom du fichier, %% un % littéral (sans %f/%u,"
+" le chemin est ajouté)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:83
 msgid "\"Screenshot from %Y-%m-%d %H-%M-%S\""
 msgstr "\"Capture d’écran du %Y-%m-%d %H-%M-%S\""
 
-#: data/io.github.budgiescreenshotwl.gschema.xml:80
+#: data/io.github.budgiescreenshotwl.gschema.xml:84
 msgid "strftime-style file name (without extension)"
 msgstr "Nom de fichier au format strftime (sans extension)"
-
-#: src/Capture.vala:166
-msgid "wl-copy not found (install wl-clipboard)"
-msgstr "wl-copy introuvable (installez wl-clipboard)"
-
-#: src/Capture.vala:217 src/Capture.vala:247
-#, c-format
-msgid "%s not found"
-msgstr "%s introuvable"
-
-#: src/Capture.vala:223
-msgid "Your grim is too old for window capture (needs 1.5+)"
-msgstr ""
-"Votre version de grim est trop ancienne pour capturer des fenêtres (1.5+ "
-"requis)"
-
-#: src/Capture.vala:229
-msgid "Your compositor doesn't support capturing single windows"
-msgstr "Votre compositeur ne permet pas de capturer une seule fenêtre"
-
-#: src/Capture.vala:294
-#, c-format
-msgid "grim failed: %s"
-msgstr "Échec de grim : %s"
-
-#: src/Capture.vala:348
-#, c-format
-msgid "Cannot create %s"
-msgstr "Impossible de créer %s"
-
-#: src/Capture.vala:380
-msgid "Open"
-msgstr "Ouvrir"
-
-#: src/Capture.vala:383
-msgid "Save"
-msgstr "Enregistrer"
-
-#: src/Capture.vala:386
-msgid "Show in folder"
-msgstr "Afficher dans le dossier"
-
-#: src/Capture.vala:390
-msgid "Edit"
-msgstr "Modifier"
-
-#: src/Capture.vala:398
-msgid "Copied to clipboard (not saved)"
-msgstr "Copiée dans le presse-papiers (non enregistrée)"
-
-#: src/Capture.vala:401
-msgid "Copied to clipboard"
-msgstr "Copiée dans le presse-papiers"
-
-#: src/Capture.vala:406
-msgid "Screenshot taken"
-msgstr "Capture effectuée"
-
-#: src/Capture.vala:418
-msgid "Screenshot failed"
-msgstr "Échec de la capture"
-
-#: src/Popover.vala:92
-msgid "Delay in seconds"
-msgstr "Délai en secondes"
-
-#: src/Popover.vala:93
-msgid "Show pointer"
-msgstr "Afficher le pointeur"
-
-#: src/Popover.vala:94
-msgid "Save to disk"
-msgstr "Enregistrer sur le disque"
-
-#: src/Popover.vala:100
-msgid "Screen"
-msgstr "Écran"
-
-#: src/Popover.vala:103
-msgid "Window"
-msgstr "Fenêtre"
-
-#: src/Popover.vala:112
-msgid "Selection"
-msgstr "Sélection"
-
-#: src/Popover.vala:124 src/Popover.vala:362 src/Popover.vala:363
-msgid "Recent screenshots"
-msgstr "Captures récentes"
-
-#: src/Popover.vala:136
-msgid "Your screenshots will show up here"
-msgstr "Vos captures apparaîtront ici"
-
-#: src/Popover.vala:154
-msgid "Clear history"
-msgstr "Effacer l’historique"
-
-#: src/Popover.vala:158
-msgid "Open folder"
-msgstr "Ouvrir le dossier"
-
-#: src/Popover.vala:275
-msgid "Pick a window"
-msgstr "Choisissez une fenêtre"
-
-#: src/Popover.vala:316
-msgid "No windows open"
-msgstr "Aucune fenêtre ouverte"
-
-#: src/Popover.vala:384
-msgid "Clipboard only"
-msgstr "Presse-papiers seulement"
-
-#. TRANSLATORS: strftime format, keep the % codes
-#: src/Popover.vala:482
-msgid "Today %H:%M:%S"
-msgstr "Aujourd’hui %H:%M:%S"
-
-#. TRANSLATORS: strftime format, keep the % codes
-#: src/Popover.vala:485
-msgid "%Y-%m-%d %H:%M"
-msgstr "%d/%m/%Y %H:%M"
-
-#: src/SettingsView.vala:19
-msgid "Screenshot folder"
-msgstr "Dossier des captures"
-
-#: src/SettingsView.vala:25
-msgid "Save to"
-msgstr "Enregistrer dans"
-
-#: src/SettingsView.vala:27
-msgid "Save screenshots to disk"
-msgstr "Enregistrer les captures sur le disque"
-
-#: src/SettingsView.vala:28
-msgid "Copy to clipboard"
-msgstr "Copier dans le presse-papiers"
-
-#: src/SettingsView.vala:28
-msgid "wl-copy not found"
-msgstr "wl-copy introuvable"
-
-#: src/SettingsView.vala:32
-msgid "Budgie Classic"
-msgstr "Budgie Classic"
-
-#: src/SettingsView.vala:33
-msgid "Budgie Screenshot"
-msgstr "Budgie Screenshot"
-
-#: src/SettingsView.vala:35
-msgid "Button icons"
-msgstr "Icônes des boutons"
-
-#: src/SettingsView.vala:37
-msgid "Flash the screen on capture"
-msgstr "Clignotement de l’écran à la capture"
-
-#: src/SettingsView.vala:38
-msgid "Show notification"
-msgstr "Afficher une notification"
-
-#: src/SettingsView.vala:39
-msgid "Show a face in the panel after a capture"
-msgstr "Afficher un visage dans le tableau de bord après une capture"
-
-#: src/SettingsView.vala:40
-msgid "Show recent screenshots in the popover"
-msgstr "Afficher les captures récentes dans l’applet"
-
-#: src/SettingsView.vala:41
-msgid "Shutter sound"
-msgstr "Son de l’obturateur"
-
-#: src/SettingsView.vala:41
-msgid "canberra-gtk-play not found"
-msgstr "canberra-gtk-play introuvable"
-
-#: src/SettingsView.vala:42
-msgid "Re-open applet after capture"
-msgstr "Rouvrir l’applet après la capture"
-
-#: src/SettingsView.vala:43
-msgid "Show thumbnails"
-msgstr "Afficher les vignettes"
-
-#: src/SettingsView.vala:47
-msgid "History size"
-msgstr "Taille de l’historique"
-
-#: src/SettingsView.vala:50
-msgid "strftime format, e.g. %Y-%m-%d_%H%M%S"
-msgstr "format strftime, par ex. %Y-%m-%d_%H%M%S"
-
-#: src/SettingsView.vala:52
-msgid "File name"
-msgstr "Nom du fichier"
-
-#: src/SettingsView.vala:55
-msgid "off (e.g. satty)"
-msgstr "désactivé (par ex. satty)"
-
-#: src/SettingsView.vala:56
-#, c-format
-msgid "Command used by the Edit button; %f is replaced by the file path"
-msgstr "Commande du bouton Modifier ; %f est remplacé par le chemin du fichier"
-
-#: src/SettingsView.vala:58
-msgid "Editor"
-msgstr "Éditeur"
-
-#: src/WindowList.vala:21
-msgid "Untitled window"
-msgstr "Fenêtre sans titre"
-
-#: src/WindowList.vala:47
-msgid "Could not list windows"
-msgstr "Impossible d’obtenir la liste des fenêtres"

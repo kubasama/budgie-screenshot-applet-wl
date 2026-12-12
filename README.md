@@ -10,6 +10,7 @@ A panel applet for Budgie 10.10+ that takes screenshots of a monitor, a window o
 * Delay, show-pointer and save-to-disk options at the top of the popover
 * Copies to the clipboard; saving to disk is optional
 * Collapsible list of recent screenshots with copy, edit, show-in-folder and delete
+* Edit button with a choice of editor: the installed ones are detected (native or Flatpak), or use your own command
 * Countdown and a random face on the panel icon, optional screen flash and shutter sound
 * Choice of classic or Budgie Screenshot style icons
 * Middle-click the panel icon for a quick selection capture
@@ -20,7 +21,33 @@ A panel applet for Budgie 10.10+ that takes screenshots of a monitor, a window o
 * Budgie 10.10 or newer (Wayland session)
 * `grim`, `slurp`, `wl-clipboard`
 * Window capture needs grim 1.5+ and a compositor that supports toplevel capture (recent labwc)
-* Optional: `satty` for editing (set it as the Editor in the applet settings), `canberra-gtk-play` for the shutter sound
+* Optional: an image editor (see below), `canberra-gtk-play` for the shutter sound
+
+## Editing
+
+Pick an editor in the applet settings. The dropdown lists whichever of these are installed, either in your `PATH` or as a Flatpak:
+
+Satty, Swappy, Gradia, ksnip, Drawing, Pinta, Krita, GIMP
+
+Satty and Swappy save over the screenshot, so the applet's copy/save keep working with your annotations. Flatpak editors get the file through Flatpak's file forwarding.
+
+Choose **Custom command** to run anything else. These placeholders are replaced in the command:
+
+| Placeholder | Becomes |
+|---|---|
+| `%f` | the file path |
+| `%u` | the file URI (`file:///...`) |
+| `%d` | the folder the file is in |
+| `%n` | the file name |
+| `%%` | a literal `%` |
+
+Without `%f` or `%u` the path is added at the end, so `gradia` alone works. Examples: `gradia %f`, `flatpak run --file-forwarding be.alexandervanhee.gradia @@ %f @@`, `myeditor --input=%f --title=%n`.
+
+## Code layout
+
+* `src/core/` — no widgets: capture pipeline, history, editor presets, notifications, file and process helpers
+* `src/ui/` — the panel icon, popover pages, settings view and shared widget helpers
+* `helper/` — the small Wayland program that lists windows for Window capture
 
 ## Install (Solus)
 

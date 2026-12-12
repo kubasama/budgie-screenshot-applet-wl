@@ -14,23 +14,21 @@ namespace ScreenshotWl {
 			"face-raspberry-symbolic", "face-smile-symbolic", "face-smile-big-symbolic",
 			"face-smirk-symbolic", "face-surprise-symbolic", "face-wink-symbolic"
 		};
+		private const uint FACE_MS = 1500;
 
 		private Gtk.Image face;
 		private Gtk.Label count;
 		private uint reset_id = 0;
-		private Settings settings;
 
 		public Indicator(Settings settings, Capture capture) {
-			this.settings = settings;
 			transition_type = Gtk.StackTransitionType.SLIDE_DOWN;
 			transition_duration = 200;
 
-			var camera = new Gtk.Image.from_gicon(
-				new ThemedIcon.from_names({ "camera-photo-symbolic", "camera-web-symbolic", "applets-screenshooter-symbolic" }),
-				Gtk.IconSize.MENU);
+			var camera = new Gtk.Image.from_gicon(new ThemedIcon.from_names({
+				"camera-photo-symbolic", "camera-web-symbolic", "applets-screenshooter-symbolic"
+			}), Gtk.IconSize.MENU);
 			face = new Gtk.Image();
 			count = new Gtk.Label("");
-			count.use_markup = true;
 
 			add_named(camera, "normal");
 			add_named(count, "count");
@@ -43,14 +41,14 @@ namespace ScreenshotWl {
 				visible_child_name = "count";
 			});
 			capture.taken.connect(() => {
+				cancel_reset();
 				if (!settings.get_boolean("show-emoji")) {
 					visible_child_name = "normal";
 					return;
 				}
 				face.set_from_icon_name(FACES[Random.int_range(0, FACES.length)], Gtk.IconSize.MENU);
 				visible_child_name = "face";
-				cancel_reset();
-				reset_id = Timeout.add(1500, () => {
+				reset_id = Timeout.add(FACE_MS, () => {
 					reset_id = 0;
 					visible_child_name = "normal";
 					return Source.REMOVE;

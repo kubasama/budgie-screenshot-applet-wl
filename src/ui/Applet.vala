@@ -17,13 +17,17 @@ namespace ScreenshotWl {
 	}
 
 	public class Applet : Budgie.Applet {
+		private const uint REOPEN_DELAY_MS = 400; // let the panel face animation start first
+
 		public string uuid { public set; public get; }
 
+		private Settings settings;
+		private Shots shots;
+		private Capture capture;
+		private Notifier notifier;
 		private Gtk.EventBox event_box;
 		private ScreenshotPopover popover;
 		private unowned Budgie.PopoverManager? manager = null;
-		private Settings settings;
-		private Capture capture;
 
 		public Applet(string uuid) {
 			Object(uuid: uuid);
@@ -31,44 +35,54 @@ namespace ScreenshotWl {
 			settings = new Settings(SCHEMA_ID);
 			// Budgie Screenshot style icons (bsw-*-symbolic)
 			Gtk.IconTheme.get_default().add_resource_path(RESOURCE_PATH + "/icons/symbolic");
-			capture = new Capture(settings);
+
+			shots = new Shots(settings);
+			capture = new Capture(settings, shots.history);
+			notifier = new Notifier(shots, capture);
 
 			event_box = new Gtk.EventBox();
-			event_box.add(new Indicator(settings, capture));
 			event_box.tooltip_text = _("Screenshot");
+			event_box.add(new Indicator(settings, capture));
+			event_box.button_press_event.connect(on_button);
 			add(event_box);
 
-			popover = new ScreenshotPopover(event_box, settings, capture);
+			popover = new ScreenshotPopover(event_box, settings, capture, shots);
 			popover.capture_requested.connect(start_capture);
 
+			capture.shutter.connect(on_shutter);
 			capture.taken.connect(() => {
-				if (settings.get_boolean("reopen-popover")) {
-					// wait for the panel face animation to start before popping up
-					Timeout.add(400, () => {
-						show_popover();
-						return Source.REMOVE;
-					});
-				}
-			});
-
-			event_box.button_press_event.connect((e) => {
-				switch (e.button) {
-					case 1:
-						if (popover.get_visible()) {
-							popover.hide();
-						} else if (!capture.busy) {
-							show_popover();
-						}
-						return Gdk.EVENT_STOP;
-					case 2:
-						start_capture(Mode.AREA, null);
-						return Gdk.EVENT_STOP;
-					default:
-						return Gdk.EVENT_PROPAGATE;
-				}
+				if (!settings.get_boolean("reopen-popover")) return;
+				Timeout.add(REOPEN_DELAY_MS, () => {
+					show_popover();
+					return Source.REMOVE;
+				});
 			});
 
 			show_all();
+		}
+
+		private bool on_button(Gdk.EventButton e) {
+			switch (e.button) {
+				case 1:
+					if (popover.get_visible()) {
+						popover.hide();
+					} else if (!capture.busy) {
+						show_popover();
+					}
+					return Gdk.EVENT_STOP;
+				case 2:
+					start_capture(Mode.AREA, null);
+					return Gdk.EVENT_STOP;
+				default:
+					return Gdk.EVENT_PROPAGATE;
+			}
+		}
+
+		private void on_shutter() {
+			if (settings.get_boolean("flash")) Flash.show();
+			if (settings.get_boolean("play-sound") && Proc.have("canberra-gtk-play")) {
+				Proc.spawn({ "canberra-gtk-play", "-i", "screen-capture", "-d", "screenshot" });
+			}
 		}
 
 		private void show_popover() {

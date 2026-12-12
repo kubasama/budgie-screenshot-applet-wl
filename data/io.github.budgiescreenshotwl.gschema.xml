@@ -71,9 +71,13 @@
       <default>[]</default>
       <summary>Recent screenshot paths (newest first)</summary>
     </key>
+    <key type="s" name="editor">
+      <default>""</default>
+      <summary>Editor for the Edit button: "none", a preset (satty, swappy, gradia, ksnip, drawing, pinta, krita, gimp) or "custom" (empty = set up from editor-command on first run)</summary>
+    </key>
     <key type="s" name="editor-command">
       <default>""</default>
-      <summary>Editor command for the Edit button, %f is the file (empty = no Edit button)</summary>
+      <summary>Command used when editor is "custom": %f file path, %u file URI, %d folder, %n file name, %% literal % (no %f/%u = path appended)</summary>
     </key>
     <key type="s" name="filename-format">
       <default l10n="messages">"Screenshot from %Y-%m-%d %H-%M-%S"</default>

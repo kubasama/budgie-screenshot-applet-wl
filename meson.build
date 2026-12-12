@@ -1,5 +1,5 @@
 project('budgie-screenshot-applet-wl', ['vala', 'c'],
-    version: '0.6.2',
+    version: '0.7.0',
     license: 'GPL-2.0-or-later',
     meson_version: '>= 0.60.0')
 
@@ -88,16 +88,31 @@ i18n.merge_file(
 install_data('data/io.github.budgiescreenshotwl.gschema.xml',
     install_dir: get_option('datadir') / 'glib-2.0' / 'schemas')
 
+sources = files(
+    'src/core/Defs.vala',
+    'src/core/Proc.vala',
+    'src/core/Files.vala',
+    'src/core/History.vala',
+    'src/core/Editors.vala',
+    'src/core/Shots.vala',
+    'src/core/Capture.vala',
+    'src/core/Notifier.vala',
+    'src/core/WindowList.vala',
+    'src/ui/Widgets.vala',
+    'src/ui/ModeButton.vala',
+    'src/ui/Indicator.vala',
+    'src/ui/Flash.vala',
+    'src/ui/HistoryView.vala',
+    'src/ui/WindowPage.vala',
+    'src/ui/Popover.vala',
+    'src/ui/SettingsView.vala',
+    'src/ui/Applet.vala',
+)
+
 shared_library('screenshotwlapplet',
     config_vala,
     resources,
-    'src/Applet.vala',
-    'src/Capture.vala',
-    'src/Flash.vala',
-    'src/Indicator.vala',
-    'src/Popover.vala',
-    'src/SettingsView.vala',
-    'src/WindowList.vala',
+    sources,
     dependencies: [dep_budgie, dep_gtk3, dep_peas, dep_gio, dep_layer],
     c_args: ['-w'],
     install: true,
