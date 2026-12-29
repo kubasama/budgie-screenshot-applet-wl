@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: budgie-screenshot-applet-wl\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 18:41+0100\n"
+"POT-Creation-Date: 2026-12-29 00:43+0100\n"
 "PO-Revision-Date: 2026-11-07 23:59+0100\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
@@ -13,6 +13,115 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/ScreenshotWlApplet.desktop.in:4 src/core/Capture.vala:154
+#: src/core/Notifier.vala:74 src/ui/Applet.vala:44
+msgid "Screenshot"
+msgstr "Bildschirmfoto"
+
+#: data/ScreenshotWlApplet.desktop.in:5
+msgid ""
+"Capture a monitor, a window or a selection; copy to the clipboard and/or "
+"save, with a history of recent shots."
+msgstr ""
+"Bildschirmfoto eines Monitors, eines Fensters oder eines Bereichs; in die "
+"Zwischenablage kopieren und/oder speichern, mit Verlauf der letzten "
+"Aufnahmen."
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:7
+msgid "Delay in seconds before the capture"
+msgstr "Verzögerung in Sekunden vor der Aufnahme"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:11
+msgid "Include the mouse pointer"
+msgstr "Mauszeiger einbeziehen"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:15
+msgid ""
+"Save screenshots to disk (when off they are only copied to the clipboard)"
+msgstr ""
+"Bildschirmfotos speichern (wenn aus, werden sie nur in die Zwischenablage "
+"kopiert)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:19
+msgid "Show the recent screenshots section in the popover"
+msgstr "Bereich mit den letzten Bildschirmfotos im Applet anzeigen"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:23
+msgid "Whether the recent screenshots section is expanded"
+msgstr "Ob der Bereich mit den letzten Bildschirmfotos ausgeklappt ist"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:27
+msgid "Show a random face in the panel when a screenshot is taken"
+msgstr "Nach einer Aufnahme ein zufälliges Gesicht in der Leiste anzeigen"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:35
+msgid "Mode button icons: classic (old applet) or budgie (Budgie Screenshot)"
+msgstr ""
+"Symbole der Knöpfe: classic (altes Applet) oder budgie (Budgie Screenshot)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:39
+msgid "Flash the screen when a screenshot is taken"
+msgstr "Bildschirm bei einer Aufnahme aufblitzen lassen"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:43
+msgid "Folder to save screenshots in (empty = ~/Pictures/Screenshots)"
+msgstr ""
+"Ordner für Bildschirmfotos (leer = Bilder/Screenshots im Persönlichen Ordner)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:47
+msgid "Copy every screenshot to the clipboard (needs wl-copy)"
+msgstr "Jedes Bildschirmfoto in die Zwischenablage kopieren (benötigt wl-copy)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:51
+msgid "Show a notification after taking a screenshot"
+msgstr "Nach einer Aufnahme eine Benachrichtigung anzeigen"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:55
+msgid "Play the camera shutter sound (needs canberra-gtk-play)"
+msgstr "Auslösergeräusch abspielen (benötigt canberra-gtk-play)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:59
+msgid "Re-open the applet after taking a screenshot"
+msgstr "Applet nach einer Aufnahme wieder öffnen"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:63
+msgid "Show thumbnails in the history list"
+msgstr "Vorschaubilder im Verlauf anzeigen"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:68
+msgid "Number of recent screenshots to remember"
+msgstr "Anzahl der gemerkten Bildschirmfotos"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:72
+msgid "Recent screenshot paths (newest first)"
+msgstr "Pfade der letzten Bildschirmfotos (neueste zuerst)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:76
+msgid ""
+"Editor for the Edit button: \"none\", a preset (satty, swappy, gradia, "
+"ksnip, drawing, pinta, krita, gimp) or \"custom\" (empty = set up from "
+"editor-command on first run)"
+msgstr ""
+"Editor für die Bearbeiten-Schaltfläche: „none“, eine Vorgabe (satty, swappy, "
+"gradia, ksnip, drawing, pinta, krita, gimp) oder „custom“ (leer = beim "
+"ersten Start aus editor-command übernommen)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:80
+msgid ""
+"Command used when editor is \"custom\": %f file path, %u file URI, %d "
+"folder, %n file name, %% literal % (no %f/%u = path appended)"
+msgstr ""
+"Befehl, wenn editor „custom“ ist: %f Dateipfad, %u Datei-URI, %d Ordner, %n "
+"Dateiname, %% ein %-Zeichen (ohne %f/%u wird der Pfad angehängt)"
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:83
+msgid "\"Screenshot from %Y-%m-%d %H-%M-%S\""
+msgstr "\"Bildschirmfoto vom %Y-%m-%d %H-%M-%S\""
+
+#: data/io.github.budgiescreenshotwl.gschema.xml:84
+msgid "strftime-style file name (without extension)"
+msgstr "Dateiname im strftime-Format (ohne Endung)"
 
 #: src/core/Defs.vala:36
 msgid "Open"
@@ -56,21 +165,16 @@ msgstr "wl-copy nicht gefunden (wl-clipboard installieren)"
 msgid "Cannot create %s"
 msgstr "%s kann nicht erstellt werden"
 
-#: src/core/Capture.vala:81
+#: src/core/Capture.vala:114
 #, c-format
 msgid "grim failed: %s"
 msgstr "grim fehlgeschlagen: %s"
 
-#: src/core/Capture.vala:116 src/core/Notifier.vala:72 src/ui/Applet.vala:44
-#: data/ScreenshotWlApplet.desktop.in:4
-msgid "Screenshot"
-msgstr "Bildschirmfoto"
-
-#: src/core/Capture.vala:126
+#: src/core/Capture.vala:164
 msgid "Your grim is too old for window capture (needs 1.5+)"
 msgstr "Ihre grim-Version ist zu alt für Fensteraufnahmen (1.5+ benötigt)"
 
-#: src/core/Capture.vala:131
+#: src/core/Capture.vala:169
 msgid "Your compositor doesn't support capturing single windows"
 msgstr "Ihr Compositor unterstützt keine Aufnahmen einzelner Fenster"
 
@@ -78,15 +182,25 @@ msgstr "Ihr Compositor unterstützt keine Aufnahmen einzelner Fenster"
 msgid "Screenshot failed"
 msgstr "Bildschirmfoto fehlgeschlagen"
 
-#: src/core/Notifier.vala:53
+#: src/core/Notifier.vala:38
+msgid "Select the dialog"
+msgstr "Dialog auswählen"
+
+#: src/core/Notifier.vala:39
+msgid "Dialogs can't be captured on their own. Drag over it instead."
+msgstr ""
+"Dialoge können nicht einzeln aufgenommen werden. Ziehen Sie stattdessen "
+"einen Rahmen darum."
+
+#: src/core/Notifier.vala:55
 msgid "Copied to clipboard (not saved)"
 msgstr "In die Zwischenablage kopiert (nicht gespeichert)"
 
-#: src/core/Notifier.vala:56
+#: src/core/Notifier.vala:58
 msgid "Copied to clipboard"
 msgstr "In die Zwischenablage kopiert"
 
-#: src/core/Notifier.vala:59
+#: src/core/Notifier.vala:61
 msgid "Screenshot taken"
 msgstr "Bildschirmfoto aufgenommen"
 
@@ -98,33 +212,33 @@ msgstr "Fenster ohne Titel"
 msgid "Could not list windows"
 msgstr "Fensterliste konnte nicht abgerufen werden"
 
-#: src/ui/HistoryView.vala:28
+#: src/ui/HistoryView.vala:31
 msgid "Your screenshots will show up here"
 msgstr "Hier erscheinen Ihre Bildschirmfotos"
 
-#: src/ui/HistoryView.vala:31
+#: src/ui/HistoryView.vala:34
 msgid "Open folder"
 msgstr "Ordner öffnen"
 
-#: src/ui/HistoryView.vala:33
+#: src/ui/HistoryView.vala:36
 msgid "Clear history"
 msgstr "Verlauf leeren"
 
-#: src/ui/HistoryView.vala:81
+#: src/ui/HistoryView.vala:99
 msgid "Recent screenshots"
 msgstr "Letzte Bildschirmfotos"
 
-#: src/ui/HistoryView.vala:133
+#: src/ui/HistoryView.vala:187
 msgid "Clipboard only"
 msgstr "Nur Zwischenablage"
 
 #. TRANSLATORS: strftime format, keep the % codes
-#: src/ui/HistoryView.vala:189
+#: src/ui/HistoryView.vala:250
 msgid "Today %H:%M:%S"
 msgstr "Heute %H:%M:%S"
 
 #. TRANSLATORS: strftime format, keep the % codes
-#: src/ui/HistoryView.vala:192
+#: src/ui/HistoryView.vala:253
 msgid "%Y-%m-%d %H:%M"
 msgstr "%d.%m.%Y %H:%M"
 
@@ -140,27 +254,27 @@ msgstr "Fenster auswählen"
 msgid "No windows open"
 msgstr "Keine Fenster geöffnet"
 
-#: src/ui/Popover.vala:59
+#: src/ui/Popover.vala:62
 msgid "Delay in seconds"
 msgstr "Verzögerung in Sekunden"
 
-#: src/ui/Popover.vala:60
+#: src/ui/Popover.vala:63
 msgid "Show pointer"
 msgstr "Mauszeiger anzeigen"
 
-#: src/ui/Popover.vala:61
+#: src/ui/Popover.vala:64
 msgid "Save to disk"
 msgstr "Auf Festplatte speichern"
 
-#: src/ui/Popover.vala:63
+#: src/ui/Popover.vala:66
 msgid "Screen"
 msgstr "Bildschirm"
 
-#: src/ui/Popover.vala:65
+#: src/ui/Popover.vala:68
 msgid "Window"
 msgstr "Fenster"
 
-#: src/ui/Popover.vala:74
+#: src/ui/Popover.vala:77
 msgid "Selection"
 msgstr "Auswahl"
 
@@ -256,109 +370,3 @@ msgstr ""
 #: src/ui/SettingsView.vala:82
 msgid "Editor command"
 msgstr "Editor-Befehl"
-
-#: data/ScreenshotWlApplet.desktop.in:5
-msgid ""
-"Capture a monitor, a window or a selection; copy to the clipboard and/or "
-"save, with a history of recent shots."
-msgstr ""
-"Bildschirmfoto eines Monitors, eines Fensters oder eines Bereichs; in die "
-"Zwischenablage kopieren und/oder speichern, mit Verlauf der letzten "
-"Aufnahmen."
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:7
-msgid "Delay in seconds before the capture"
-msgstr "Verzögerung in Sekunden vor der Aufnahme"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:11
-msgid "Include the mouse pointer"
-msgstr "Mauszeiger einbeziehen"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:15
-msgid ""
-"Save screenshots to disk (when off they are only copied to the clipboard)"
-msgstr ""
-"Bildschirmfotos speichern (wenn aus, werden sie nur in die Zwischenablage "
-"kopiert)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:19
-msgid "Show the recent screenshots section in the popover"
-msgstr "Bereich mit den letzten Bildschirmfotos im Applet anzeigen"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:23
-msgid "Whether the recent screenshots section is expanded"
-msgstr "Ob der Bereich mit den letzten Bildschirmfotos ausgeklappt ist"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:27
-msgid "Show a random face in the panel when a screenshot is taken"
-msgstr "Nach einer Aufnahme ein zufälliges Gesicht in der Leiste anzeigen"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:35
-msgid "Mode button icons: classic (old applet) or budgie (Budgie Screenshot)"
-msgstr ""
-"Symbole der Knöpfe: classic (altes Applet) oder budgie (Budgie Screenshot)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:39
-msgid "Flash the screen when a screenshot is taken"
-msgstr "Bildschirm bei einer Aufnahme aufblitzen lassen"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:43
-msgid "Folder to save screenshots in (empty = ~/Pictures/Screenshots)"
-msgstr ""
-"Ordner für Bildschirmfotos (leer = Bilder/Screenshots im Persönlichen "
-"Ordner)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:47
-msgid "Copy every screenshot to the clipboard (needs wl-copy)"
-msgstr ""
-"Jedes Bildschirmfoto in die Zwischenablage kopieren (benötigt wl-copy)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:51
-msgid "Show a notification after taking a screenshot"
-msgstr "Nach einer Aufnahme eine Benachrichtigung anzeigen"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:55
-msgid "Play the camera shutter sound (needs canberra-gtk-play)"
-msgstr "Auslösergeräusch abspielen (benötigt canberra-gtk-play)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:59
-msgid "Re-open the applet after taking a screenshot"
-msgstr "Applet nach einer Aufnahme wieder öffnen"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:63
-msgid "Show thumbnails in the history list"
-msgstr "Vorschaubilder im Verlauf anzeigen"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:68
-msgid "Number of recent screenshots to remember"
-msgstr "Anzahl der gemerkten Bildschirmfotos"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:72
-msgid "Recent screenshot paths (newest first)"
-msgstr "Pfade der letzten Bildschirmfotos (neueste zuerst)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:76
-msgid ""
-"Editor for the Edit button: \"none\", a preset (satty, swappy, gradia, "
-"ksnip, drawing, pinta, krita, gimp) or \"custom\" (empty = set up from "
-"editor-command on first run)"
-msgstr ""
-"Editor für die Bearbeiten-Schaltfläche: „none“, eine Vorgabe (satty, swappy,"
-" gradia, ksnip, drawing, pinta, krita, gimp) oder „custom“ (leer = beim "
-"ersten Start aus editor-command übernommen)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:80
-msgid ""
-"Command used when editor is \"custom\": %f file path, %u file URI, %d "
-"folder, %n file name, %% literal % (no %f/%u = path appended)"
-msgstr ""
-"Befehl, wenn editor „custom“ ist: %f Dateipfad, %u Datei-URI, %d Ordner, %n "
-"Dateiname, %% ein %-Zeichen (ohne %f/%u wird der Pfad angehängt)"
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:83
-msgid "\"Screenshot from %Y-%m-%d %H-%M-%S\""
-msgstr "\"Bildschirmfoto vom %Y-%m-%d %H-%M-%S\""
-
-#: data/io.github.budgiescreenshotwl.gschema.xml:84
-msgid "strftime-style file name (without extension)"
-msgstr "Dateiname im strftime-Format (ohne Endung)"

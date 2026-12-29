@@ -13,6 +13,7 @@ namespace ScreenshotWl {
 		private Gtk.SpinButton delay;
 		private Widgets.Message status;
 		private WindowPage windows;
+		private HistoryView history;
 
 		public signal void capture_requested(Mode mode, string? window_id);
 
@@ -44,7 +45,9 @@ namespace ScreenshotWl {
 			}));
 		}
 
+		/* Call before showing the popover */
 		public void reset_page() {
+			history.refresh();
 			stack.set_visible_child_full("main", Gtk.StackTransitionType.NONE);
 			screen_button.grab_focus();
 		}
@@ -82,7 +85,7 @@ namespace ScreenshotWl {
 
 			status = new Widgets.Message();
 
-			var history = new HistoryView(settings, shots);
+			history = new HistoryView(settings, shots);
 			history.problem.connect(status.show_text);
 			history.done.connect(() => hide());
 

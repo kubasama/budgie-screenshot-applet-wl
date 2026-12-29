@@ -7,6 +7,7 @@ A panel applet for Budgie 10.10+ that takes screenshots of a monitor, a window o
 ## Features
 
 * **Screen**, **Window** (pick from a list) and **Selection** capture
+* Dialogs can't be captured on their own in Window mode (labwc draws them as part of their parent window), so picking one switches to Selection
 * Delay, show-pointer and save-to-disk options at the top of the popover
 * Copies to the clipboard; saving to disk is optional
 * Collapsible list of recent screenshots with copy, edit, show-in-folder and delete

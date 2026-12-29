@@ -35,6 +35,8 @@ namespace ScreenshotWl {
 
 			capture.taken.connect((path, copied) => on_taken.begin(path, copied));
 			capture.failed.connect((msg) => send.begin("dialog-error", _("Screenshot failed"), msg, {}, null));
+			capture.dialog_picked.connect(() => send.begin("camera-photo", _("Select the dialog"),
+				_("Dialogs can't be captured on their own. Drag over it instead."), {}, null));
 		}
 
 		private async void on_taken(string path, bool copied) {

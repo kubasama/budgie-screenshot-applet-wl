@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# This file is distributed under the same license as the budgie-screenshot-applet-wl package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: budgie-screenshot-applet-wl\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 18:41+0100\n"
+"POT-Creation-Date: 2026-12-29 00:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,245 +17,9 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/core/Defs.vala:36
-msgid "Open"
-msgstr ""
-
-#: src/core/Defs.vala:37 src/ui/SettingsView.vala:23
-msgid "Copy to clipboard"
-msgstr ""
-
-#: src/core/Defs.vala:38
-msgid "Edit"
-msgstr ""
-
-#: src/core/Defs.vala:39
-msgid "Save"
-msgstr ""
-
-#: src/core/Defs.vala:40
-msgid "Show in folder"
-msgstr ""
-
-#: src/core/Defs.vala:41
-msgid "Delete"
-msgstr ""
-
-#: src/core/Defs.vala:41
-msgid "Move to trash"
-msgstr ""
-
-#: src/core/Proc.vala:21 src/ui/Widgets.vala:112
-#, c-format
-msgid "%s not found"
-msgstr ""
-
-#: src/core/Proc.vala:57
-msgid "wl-copy not found (install wl-clipboard)"
-msgstr ""
-
-#: src/core/Files.vala:33
-#, c-format
-msgid "Cannot create %s"
-msgstr ""
-
-#: src/core/Capture.vala:81
-#, c-format
-msgid "grim failed: %s"
-msgstr ""
-
-#: src/core/Capture.vala:116 src/core/Notifier.vala:72 src/ui/Applet.vala:44
-#: data/ScreenshotWlApplet.desktop.in:4
+#: data/ScreenshotWlApplet.desktop.in:4 src/core/Capture.vala:154
+#: src/core/Notifier.vala:74 src/ui/Applet.vala:44
 msgid "Screenshot"
-msgstr ""
-
-#: src/core/Capture.vala:126
-msgid "Your grim is too old for window capture (needs 1.5+)"
-msgstr ""
-
-#: src/core/Capture.vala:131
-msgid "Your compositor doesn't support capturing single windows"
-msgstr ""
-
-#: src/core/Notifier.vala:37
-msgid "Screenshot failed"
-msgstr ""
-
-#: src/core/Notifier.vala:53
-msgid "Copied to clipboard (not saved)"
-msgstr ""
-
-#: src/core/Notifier.vala:56
-msgid "Copied to clipboard"
-msgstr ""
-
-#: src/core/Notifier.vala:59
-msgid "Screenshot taken"
-msgstr ""
-
-#: src/core/WindowList.vala:21
-msgid "Untitled window"
-msgstr ""
-
-#: src/core/WindowList.vala:40
-msgid "Could not list windows"
-msgstr ""
-
-#: src/ui/HistoryView.vala:28
-msgid "Your screenshots will show up here"
-msgstr ""
-
-#: src/ui/HistoryView.vala:31
-msgid "Open folder"
-msgstr ""
-
-#: src/ui/HistoryView.vala:33
-msgid "Clear history"
-msgstr ""
-
-#: src/ui/HistoryView.vala:81
-msgid "Recent screenshots"
-msgstr ""
-
-#: src/ui/HistoryView.vala:133
-msgid "Clipboard only"
-msgstr ""
-
-#. TRANSLATORS: strftime format, keep the % codes
-#: src/ui/HistoryView.vala:189
-msgid "Today %H:%M:%S"
-msgstr ""
-
-#. TRANSLATORS: strftime format, keep the % codes
-#: src/ui/HistoryView.vala:192
-msgid "%Y-%m-%d %H:%M"
-msgstr ""
-
-#: src/ui/WindowPage.vala:22
-msgid "Back"
-msgstr ""
-
-#: src/ui/WindowPage.vala:28
-msgid "Pick a window"
-msgstr ""
-
-#: src/ui/WindowPage.vala:49
-msgid "No windows open"
-msgstr ""
-
-#: src/ui/Popover.vala:59
-msgid "Delay in seconds"
-msgstr ""
-
-#: src/ui/Popover.vala:60
-msgid "Show pointer"
-msgstr ""
-
-#: src/ui/Popover.vala:61
-msgid "Save to disk"
-msgstr ""
-
-#: src/ui/Popover.vala:63
-msgid "Screen"
-msgstr ""
-
-#: src/ui/Popover.vala:65
-msgid "Window"
-msgstr ""
-
-#: src/ui/Popover.vala:74
-msgid "Selection"
-msgstr ""
-
-#: src/ui/SettingsView.vala:14
-msgid "Screenshot folder"
-msgstr ""
-
-#: src/ui/SettingsView.vala:20
-msgid "Save to"
-msgstr ""
-
-#: src/ui/SettingsView.vala:22
-msgid "Save screenshots to disk"
-msgstr ""
-
-#: src/ui/SettingsView.vala:28
-msgid "Budgie Classic"
-msgstr ""
-
-#: src/ui/SettingsView.vala:29
-msgid "Budgie Screenshot"
-msgstr ""
-
-#: src/ui/SettingsView.vala:31
-msgid "Button icons"
-msgstr ""
-
-#: src/ui/SettingsView.vala:33
-msgid "Flash the screen on capture"
-msgstr ""
-
-#: src/ui/SettingsView.vala:34
-msgid "Show notification"
-msgstr ""
-
-#: src/ui/SettingsView.vala:35
-msgid "Show a face in the panel after a capture"
-msgstr ""
-
-#: src/ui/SettingsView.vala:36
-msgid "Show recent screenshots in the popover"
-msgstr ""
-
-#: src/ui/SettingsView.vala:37
-msgid "Shutter sound"
-msgstr ""
-
-#: src/ui/SettingsView.vala:38
-msgid "Re-open applet after capture"
-msgstr ""
-
-#: src/ui/SettingsView.vala:39
-msgid "Show thumbnails"
-msgstr ""
-
-#: src/ui/SettingsView.vala:43
-msgid "History size"
-msgstr ""
-
-#: src/ui/SettingsView.vala:46
-msgid "strftime format, e.g. %Y-%m-%d_%H%M%S"
-msgstr ""
-
-#: src/ui/SettingsView.vala:48
-msgid "File name"
-msgstr ""
-
-#: src/ui/SettingsView.vala:58
-msgid "None"
-msgstr ""
-
-#: src/ui/SettingsView.vala:69
-#, c-format
-msgid "%s (not installed)"
-msgstr ""
-
-#: src/ui/SettingsView.vala:73
-msgid "Custom command"
-msgstr ""
-
-#: src/ui/SettingsView.vala:75
-msgid "Editor"
-msgstr ""
-
-#: src/ui/SettingsView.vala:80
-msgid ""
-"%f file path, %u file URI, %d folder, %n file name, %% a literal %. Without "
-"%f or %u the path goes at the end."
-msgstr ""
-
-#: src/ui/SettingsView.vala:82
-msgid "Editor command"
 msgstr ""
 
 #: data/ScreenshotWlApplet.desktop.in:5
@@ -348,4 +112,248 @@ msgstr ""
 
 #: data/io.github.budgiescreenshotwl.gschema.xml:84
 msgid "strftime-style file name (without extension)"
+msgstr ""
+
+#: src/core/Defs.vala:36
+msgid "Open"
+msgstr ""
+
+#: src/core/Defs.vala:37 src/ui/SettingsView.vala:23
+msgid "Copy to clipboard"
+msgstr ""
+
+#: src/core/Defs.vala:38
+msgid "Edit"
+msgstr ""
+
+#: src/core/Defs.vala:39
+msgid "Save"
+msgstr ""
+
+#: src/core/Defs.vala:40
+msgid "Show in folder"
+msgstr ""
+
+#: src/core/Defs.vala:41
+msgid "Delete"
+msgstr ""
+
+#: src/core/Defs.vala:41
+msgid "Move to trash"
+msgstr ""
+
+#: src/core/Proc.vala:21 src/ui/Widgets.vala:112
+#, c-format
+msgid "%s not found"
+msgstr ""
+
+#: src/core/Proc.vala:57
+msgid "wl-copy not found (install wl-clipboard)"
+msgstr ""
+
+#: src/core/Files.vala:33
+#, c-format
+msgid "Cannot create %s"
+msgstr ""
+
+#: src/core/Capture.vala:114
+#, c-format
+msgid "grim failed: %s"
+msgstr ""
+
+#: src/core/Capture.vala:164
+msgid "Your grim is too old for window capture (needs 1.5+)"
+msgstr ""
+
+#: src/core/Capture.vala:169
+msgid "Your compositor doesn't support capturing single windows"
+msgstr ""
+
+#: src/core/Notifier.vala:37
+msgid "Screenshot failed"
+msgstr ""
+
+#: src/core/Notifier.vala:38
+msgid "Select the dialog"
+msgstr ""
+
+#: src/core/Notifier.vala:39
+msgid "Dialogs can't be captured on their own. Drag over it instead."
+msgstr ""
+
+#: src/core/Notifier.vala:55
+msgid "Copied to clipboard (not saved)"
+msgstr ""
+
+#: src/core/Notifier.vala:58
+msgid "Copied to clipboard"
+msgstr ""
+
+#: src/core/Notifier.vala:61
+msgid "Screenshot taken"
+msgstr ""
+
+#: src/core/WindowList.vala:21
+msgid "Untitled window"
+msgstr ""
+
+#: src/core/WindowList.vala:40
+msgid "Could not list windows"
+msgstr ""
+
+#: src/ui/HistoryView.vala:31
+msgid "Your screenshots will show up here"
+msgstr ""
+
+#: src/ui/HistoryView.vala:34
+msgid "Open folder"
+msgstr ""
+
+#: src/ui/HistoryView.vala:36
+msgid "Clear history"
+msgstr ""
+
+#: src/ui/HistoryView.vala:99
+msgid "Recent screenshots"
+msgstr ""
+
+#: src/ui/HistoryView.vala:187
+msgid "Clipboard only"
+msgstr ""
+
+#. TRANSLATORS: strftime format, keep the % codes
+#: src/ui/HistoryView.vala:250
+msgid "Today %H:%M:%S"
+msgstr ""
+
+#. TRANSLATORS: strftime format, keep the % codes
+#: src/ui/HistoryView.vala:253
+msgid "%Y-%m-%d %H:%M"
+msgstr ""
+
+#: src/ui/WindowPage.vala:22
+msgid "Back"
+msgstr ""
+
+#: src/ui/WindowPage.vala:28
+msgid "Pick a window"
+msgstr ""
+
+#: src/ui/WindowPage.vala:49
+msgid "No windows open"
+msgstr ""
+
+#: src/ui/Popover.vala:62
+msgid "Delay in seconds"
+msgstr ""
+
+#: src/ui/Popover.vala:63
+msgid "Show pointer"
+msgstr ""
+
+#: src/ui/Popover.vala:64
+msgid "Save to disk"
+msgstr ""
+
+#: src/ui/Popover.vala:66
+msgid "Screen"
+msgstr ""
+
+#: src/ui/Popover.vala:68
+msgid "Window"
+msgstr ""
+
+#: src/ui/Popover.vala:77
+msgid "Selection"
+msgstr ""
+
+#: src/ui/SettingsView.vala:14
+msgid "Screenshot folder"
+msgstr ""
+
+#: src/ui/SettingsView.vala:20
+msgid "Save to"
+msgstr ""
+
+#: src/ui/SettingsView.vala:22
+msgid "Save screenshots to disk"
+msgstr ""
+
+#: src/ui/SettingsView.vala:28
+msgid "Budgie Classic"
+msgstr ""
+
+#: src/ui/SettingsView.vala:29
+msgid "Budgie Screenshot"
+msgstr ""
+
+#: src/ui/SettingsView.vala:31
+msgid "Button icons"
+msgstr ""
+
+#: src/ui/SettingsView.vala:33
+msgid "Flash the screen on capture"
+msgstr ""
+
+#: src/ui/SettingsView.vala:34
+msgid "Show notification"
+msgstr ""
+
+#: src/ui/SettingsView.vala:35
+msgid "Show a face in the panel after a capture"
+msgstr ""
+
+#: src/ui/SettingsView.vala:36
+msgid "Show recent screenshots in the popover"
+msgstr ""
+
+#: src/ui/SettingsView.vala:37
+msgid "Shutter sound"
+msgstr ""
+
+#: src/ui/SettingsView.vala:38
+msgid "Re-open applet after capture"
+msgstr ""
+
+#: src/ui/SettingsView.vala:39
+msgid "Show thumbnails"
+msgstr ""
+
+#: src/ui/SettingsView.vala:43
+msgid "History size"
+msgstr ""
+
+#: src/ui/SettingsView.vala:46
+msgid "strftime format, e.g. %Y-%m-%d_%H%M%S"
+msgstr ""
+
+#: src/ui/SettingsView.vala:48
+msgid "File name"
+msgstr ""
+
+#: src/ui/SettingsView.vala:58
+msgid "None"
+msgstr ""
+
+#: src/ui/SettingsView.vala:69
+#, c-format
+msgid "%s (not installed)"
+msgstr ""
+
+#: src/ui/SettingsView.vala:73
+msgid "Custom command"
+msgstr ""
+
+#: src/ui/SettingsView.vala:75
+msgid "Editor"
+msgstr ""
+
+#: src/ui/SettingsView.vala:80
+msgid ""
+"%f file path, %u file URI, %d folder, %n file name, %% a literal %. Without "
+"%f or %u the path goes at the end."
+msgstr ""
+
+#: src/ui/SettingsView.vala:82
+msgid "Editor command"
 msgstr ""

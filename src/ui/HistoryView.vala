@@ -16,6 +16,9 @@ namespace ScreenshotWl {
 		private Gtk.Expander expander;
 		private Gtk.ListBox list;
 		private Gtk.Button clear_button;
+		private bool dirty = true;
+		private uint generation = 0;  // bumped by every rebuild, stops older thumbnail loading
+		private HashTable<string, Gdk.Pixbuf> thumbs = new HashTable<string, Gdk.Pixbuf>(str_hash, str_equal);
 
 		public signal void problem(string message);
 		public signal void done();   // something opened elsewhere; the popover can go
@@ -55,17 +58,30 @@ namespace ScreenshotWl {
 			no_show_all = true; // visibility comes from the setting only
 			settings.bind("show-history", this, "visible", SettingsBindFlags.GET);
 
-			shots.history.changed.connect(rebuild);
-			shots.editors.changed.connect(rebuild);
-			settings.changed["show-thumbnails"].connect(() => rebuild());
-			rebuild();
+			shots.history.changed.connect(invalidate);
+			shots.editors.changed.connect(invalidate);
+			settings.changed["show-thumbnails"].connect(() => invalidate());
+		}
+
+		/* Bring the list up to date; call before showing the popover */
+		public void refresh() {
+			if (dirty) rebuild();
+		}
+
+		/* No point in rebuilding a list nobody sees, least of all right after a capture */
+		private void invalidate() {
+			dirty = true;
+			if (get_mapped()) refresh();
 		}
 
 		private void rebuild() {
+			dirty = false;
+			generation++;
 			list.foreach((child) => child.destroy());
 
 			var items = shots.history.items();
 			bool thumbnails = settings.get_boolean("show-thumbnails");
+			HistoryRow[] rows = {};
 			foreach (var path in items) {
 				ShotAction[] actions = {};
 				foreach (var a in ROW_ACTIONS) {
@@ -74,14 +90,51 @@ namespace ScreenshotWl {
 				var row = new HistoryRow(path, thumbnails, actions);
 				row.action.connect(act);
 				list.add(row);
+				rows += row;
 			}
 			list.show_all();
+			if (thumbnails) load_thumbnails.begin(rows);
 
 			clear_button.sensitive = items.length > 0;
 			string title = Markup.escape_text(_("Recent screenshots"));
 			expander.label = items.length > 0
 				? "<b>%s</b>  <small>(%d)</small>".printf(title, items.length)
 				: "<b>%s</b>".printf(title);
+		}
+
+		/* One at a time, decoded off the main thread so the panel stays responsive */
+		private async void load_thumbnails(owned HistoryRow[] rows) {
+			uint mine = generation;
+			var current = new HashTable<string, Gdk.Pixbuf>(str_hash, str_equal);
+			foreach (var row in rows) {
+				string key = row.thumbnail_key();
+				Gdk.Pixbuf? pixbuf = thumbs.get(key);
+				if (pixbuf == null) {
+					pixbuf = yield decode(row.file);
+					if (mine != generation) return;
+				}
+				if (pixbuf == null) continue; // keep the generic icon
+				thumbs.insert(key, pixbuf);
+				current.insert(key, pixbuf);
+				row.set_thumbnail(pixbuf);
+			}
+			thumbs = current; // forget the ones no longer listed
+		}
+
+		private static async Gdk.Pixbuf? decode(string path) {
+			Gdk.Pixbuf? result = null;
+			SourceFunc resume = decode.callback;
+			new Thread<void*>("thumbnail", () => {
+				try {
+					result = new Gdk.Pixbuf.from_file_at_scale(path, HistoryRow.THUMB_W, HistoryRow.THUMB_H, true);
+				} catch (Error e) {
+					// deleted or unreadable
+				}
+				Idle.add((owned) resume);
+				return null;
+			});
+			yield;
+			return result;
 		}
 
 		private void act(ShotAction action, string path) {
@@ -109,8 +162,10 @@ namespace ScreenshotWl {
 	}
 
 	public class HistoryRow : Gtk.ListBoxRow {
-		private const int THUMB_W = 96;
-		private const int THUMB_H = 54;
+		public const int THUMB_W = 96;
+		public const int THUMB_H = 54;
+
+		private Gtk.Image? thumb = null;
 
 		public string file { get; construct; }
 
@@ -124,9 +179,8 @@ namespace ScreenshotWl {
 			box.margin = 4;
 
 			if (thumbnail) {
-				var thumb = new Gtk.Image.from_icon_name("image-x-generic-symbolic", Gtk.IconSize.DND);
+				thumb = new Gtk.Image.from_icon_name("image-x-generic-symbolic", Gtk.IconSize.DND);
 				thumb.set_size_request(THUMB_W, THUMB_H);
-				load_thumbnail.begin(thumb);
 				box.pack_start(thumb, false, false, 0);
 			}
 
@@ -168,12 +222,19 @@ namespace ScreenshotWl {
 			}
 		}
 
-		private async void load_thumbnail(Gtk.Image target) {
+		public void set_thumbnail(Gdk.Pixbuf pixbuf) {
+			if (thumb != null) thumb.set_from_pixbuf(pixbuf);
+		}
+
+		/* Changes when an editor saves over the file */
+		public string thumbnail_key() {
 			try {
-				var stream = yield File.new_for_path(file).read_async();
-				target.set_from_pixbuf(yield new Gdk.Pixbuf.from_stream_at_scale_async(stream, THUMB_W, THUMB_H, true, null));
+				var info = File.new_for_path(file).query_info(
+					FileAttribute.TIME_MODIFIED + "," + FileAttribute.STANDARD_SIZE, FileQueryInfoFlags.NONE);
+				return "%s:%s:%s".printf(file, info.get_attribute_as_string(FileAttribute.TIME_MODIFIED),
+					info.get_size().to_string());
 			} catch (Error e) {
-				// keep the generic icon
+				return file;
 			}
 		}
 

@@ -7,6 +7,11 @@
 namespace ScreenshotWl {
 
 	public class Capture : Object {
+		// time for the compositor to draw a frame without the popover / slurp's overlay
+		private const uint SETTLE_MS = 80;
+		// anything smaller than this both ways is a stray click or an empty capture
+		private const int MIN_SIZE = 4;
+
 		private Settings settings;
 		private History history;
 
@@ -18,6 +23,7 @@ namespace ScreenshotWl {
 		public signal void shutter();                    // the picture was just taken
 		public signal void taken(string path, bool copied);
 		public signal void failed(string message);
+		public signal void dialog_picked();              // it can't be captured by itself; select it instead
 		public signal void finished();                   // after taken / failed / cancelled
 
 		public Capture(Settings settings, History history) {
@@ -43,15 +49,13 @@ namespace ScreenshotWl {
 			Proc.require("grim");
 			Proc.require("slurp");
 
-			// let the popover finish hiding so it isn't in the picture
-			yield Proc.sleep(250);
-
 			string? geometry = null;
-			if (mode == Mode.AREA || (mode == Mode.MONITOR && monitor_count() > 1)) {
-				geometry = yield select(mode == Mode.MONITOR
-					? new string[] { "slurp", "-o", "-r" }
-					: new string[] { "slurp", "-d" });
+			if (mode == Mode.AREA) {
+				geometry = yield select_area();
 				if (geometry == null) return; // Escape
+			} else if (mode == Mode.MONITOR && monitor_count() > 1) {
+				geometry = yield select({ "slurp", "-o", "-r" });
+				if (geometry == null) return;
 			}
 
 			int delay = settings.get_int("delay");
@@ -59,26 +63,26 @@ namespace ScreenshotWl {
 				tick(left);
 				yield Proc.sleep(1000);
 			}
-			if (delay == 0 && geometry != null) {
-				yield Proc.sleep(150); // let slurp's overlay disappear
-			}
+			if (delay == 0) yield Proc.sleep(SETTLE_MS);
 
 			bool save = settings.get_boolean("save-to-disk");
 			string path = next_filename(save);
-			string[] argv = { "grim" };
-			if (settings.get_boolean("include-pointer")) argv += "-c";
 			if (mode == Mode.WINDOW && window_id != null) {
-				argv += "-T";
-				argv += window_id;
+				yield grim({ "-T", window_id }, path);
+				if (is_empty(path)) {
+					// labwc draws dialogs as part of their parent window, so a dialog
+					// picked by itself comes out as a single pixel
+					FileUtils.unlink(path);
+					dialog_picked();
+					geometry = yield select_area();
+					if (geometry == null) return;
+					yield Proc.sleep(SETTLE_MS);
+					yield grim({ "-g", geometry }, path);
+				}
 			} else if (geometry != null) {
-				argv += "-g";
-				argv += geometry;
-			}
-			argv += path;
-
-			var grim = yield Proc.run(argv);
-			if (!grim.ok) {
-				throw new IOError.FAILED("%s", _("grim failed: %s").printf(grim.errors != "" ? grim.errors : grim.output));
+				yield grim({ "-g", geometry }, path);
+			} else {
+				yield grim({}, path);
 			}
 			shutter();
 
@@ -95,6 +99,40 @@ namespace ScreenshotWl {
 
 			history.add(path);
 			taken(path, copied);
+		}
+
+		private async void grim(string[] what, string path) throws Error {
+			// -l 1: the default compression takes about three times as long
+			// on big screens and saves little
+			string[] argv = { "grim", "-l", "1" };
+			if (settings.get_boolean("include-pointer")) argv += "-c";
+			foreach (var arg in what) argv += arg;
+			argv += path;
+
+			var result = yield Proc.run(argv);
+			if (!result.ok) {
+				throw new IOError.FAILED("%s", _("grim failed: %s").printf(
+					result.errors != "" ? result.errors : result.output));
+			}
+		}
+
+		/* A dragged rectangle. slurp reports a plain click as 1x1, so ask again until
+		 * there's a real selection; null when cancelled. */
+		private async string? select_area() throws Error {
+			while (true) {
+				string? geometry = yield select({ "slurp", "-d" });
+				if (geometry == null) return null;
+				int x, y, w, h;
+				if (geometry.scanf("%d,%d %dx%d", out x, out y, out w, out h) != 4
+						|| w >= MIN_SIZE || h >= MIN_SIZE) {
+					return geometry;
+				}
+			}
+		}
+
+		private static bool is_empty(string path) {
+			int w, h;
+			return Gdk.Pixbuf.get_file_info(path, out w, out h) != null && w < MIN_SIZE && h < MIN_SIZE;
 		}
 
 		/* slurp's geometry, or null when the selection was cancelled */
