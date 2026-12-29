@@ -2,10 +2,10 @@
 # below:  curl -sL <url> | sha256sum
 # (packaging/make-eopkg.sh builds from the local folder instead.)
 name       : budgie-screenshot-applet-wl
-version    : 0.7.0
+version    : 0.7.1
 release    : 1
 source     :
-    - https://github.com/kubasama/budgie-screenshot-applet-wl/archive/refs/tags/v0.7.0.tar.gz : dd777a3232018b5d87653cf46dbd7083776c439e9caa0964d9d6bc4c02370f01
+    - https://github.com/kubasama/budgie-screenshot-applet-wl/archive/refs/tags/v0.7.1.tar.gz : 1335444b217b016afff899135a7f885d20c83995f9ac78fc7f4f3759049098c3
 homepage   : https://github.com/kubasama/budgie-screenshot-applet-wl
 license    : GPL-2.0-or-later
 component  : desktop.budgie
